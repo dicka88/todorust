@@ -1,0 +1,49 @@
+[package]
+name = "todorust"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+nsh-core = "0.11.1"
+nsh-base = "0.11.1"
+env_logger = "0.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+keyring = { version = "3", features = ["apple-native"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+directories = "5"
+chrono = { version = "0.4", features = ["serde"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nsh-platform-linux = { version = "0.11.1", default-features = false, features = ["svg", "net"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nsh-platform-macos = { version = "0.11.1", default-features = false, features = ["svg"] }
+dispatch2 = "0.3"
+libc = "0.2"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std", "NSApplication", "NSAttributedString", "NSColor", "NSFont", "NSMenu", "NSMenuItem", "NSParagraphStyle", "NSPrintInfo", "NSPrintOperation",
+    "NSResponder", "NSText", "NSTextStorage", "NSTextView", "NSView", "NSWindow",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std", "NSAttributedString", "NSDictionary", "NSGeometry", "NSRange", "NSString", "NSURL",
+] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+nsh-platform-windows = { version = "0.11.1", default-features = false, features = ["svg", "net"] }
+
+# AppKit prints on the main thread, which the test harness does not give out.
+[[test]]
+name = "print"
+harness = false
+
+[dev-dependencies]
+nsh-engine = "0.11.1"
+nsh-testing = "0.11.1"
